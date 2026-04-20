@@ -1,14 +1,14 @@
 <template>
   <div
+    v-if="store.currentBase"
     class="baseBeverage"
-    :style="{ backgroundColor: beverageStore.currentBase?.color }"
+    :style="{ backgroundColor: store.currentBase.color }"
   ></div>
 </template>
 
 <script setup lang="ts">
 import { useBeverageStore } from "../stores/beverageStore";
-
-const beverageStore = useBeverageStore();
+const store = useBeverageStore();
 </script>
 
 <style scoped>
@@ -19,6 +19,5 @@ const beverageStore = useBeverageStore();
   bottom: 0;
   animation: pour-tea 2s;
   z-index: 300;
-  /* // border-radius: 0.05em 0.05em 2.2em 2.2em; */
 }
 </style>

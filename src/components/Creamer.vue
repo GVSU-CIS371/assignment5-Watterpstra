@@ -1,18 +1,32 @@
 <template>
-  <div class="froth">
+  <div class="froth" :style="{ backgroundColor: '#c6c6c6' }">
     <div
-      v-for=" in 5"
+      v-for="n in 5"
+      :key="n"
       class="foam"
-      :style="{ backgroundColor: beverageStore.currentCreamer?.color }"
+      :style="{ backgroundColor: foamColor }"
     ></div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
 import { useBeverageStore } from "../stores/beverageStore";
 
-const beverageStore = useBeverageStore();
+const store = useBeverageStore();
+
+// Foam bubbles are slightly lighter/whiter than the creamer base
+const foamColor = computed(() => {
+  const id = store.currentCreamer?.id;
+  const map: Record<string, string> = {
+    c2: "#ffffff", // Milk -> white foam
+    c3: "#F8F4E3", // Cream -> warm white foam
+    c4: "#FFF8DC", // Half & Half -> light cream foam
+  };
+  return (id && map[id]) || "#e4e0d2";
+});
 </script>
+
 <style lang="scss" scoped>
 .froth {
   overflow: visible;
@@ -20,12 +34,10 @@ const beverageStore = useBeverageStore();
   position: relative;
   height: 20%;
   width: 100%;
-  background-color: #c6c6c6;
   animation: pour-tea 2s 2s forwards;
 }
 .foam {
   display: block;
-  background: #e4e0d2;
   border-radius: 30px;
   height: 40px;
   width: 40px;
@@ -36,12 +48,10 @@ const beverageStore = useBeverageStore();
   top: 0px;
   left: -3px;
 }
-
 .foam:nth-child(2) {
   top: 0px;
   left: 55px;
 }
-
 .foam:nth-child(3) {
   width: 30px;
   height: 30px;
@@ -49,7 +59,6 @@ const beverageStore = useBeverageStore();
   top: 3px;
   left: 30px;
 }
-
 .foam:nth-child(4) {
   width: 30px;
   height: 30px;
@@ -57,7 +66,6 @@ const beverageStore = useBeverageStore();
   top: 5px;
   right: -2px;
 }
-
 .foam:nth-child(5) {
   top: 2px;
   right: 10px;
